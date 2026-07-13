@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Faraid | TSI Wealth Planners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* TSI Wealth brand — milky soft tones */
+  --navy: #2e3d7a;
+  --navy-dark: #242f62;
+  --navy-light: #4a5a9e;
+  --navy-muted: #5a6aaa;
+  --gold: #e8b830;
+  --gold-dim: #c49a20;
+  --gold-soft: #fdf5e0;
+  --teal: #4a90b8;
+
+  /* Layout — warm milky palette */
+  --bg-page: #f0ede8;
+  --bg-white: rgba(255,255,255,0.75);
+  --bg-light: #eae7e2;
+  --bg-input: rgba(255,255,255,0.6);
+  --border: #d4cfc6;
+  --border-light: rgba(210,205,196,0.6);
+  --text-dark: #2a2e3a;
+  --text-body: #4a4e5e;
+  --text-muted: #8a8e9a;
+  --text-light: #b0b4be;
+
+  /* Gender accent — default neutral */
+  --gender-accent: var(--navy);
+  --gender-accent-light: rgba(46,61,122,0.05);
+  --gender-accent-soft: rgba(46,61,122,0.08);
+  --gender-accent-border: rgba(46,61,122,0.15);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(26,37,88,0.06);
+  --shadow-md: 0 4px 16px rgba(26,37,88,0.08);
+  --shadow-lg: 0 8px 32px rgba(26,37,88,0.1);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Gender theme states */
+html.gender-male {
+  --gender-accent: #4a6aaa;
+  --gender-accent-light: rgba(74,106,170,0.05);
+  --gender-accent-soft: rgba(74,106,170,0.1);
+  --gender-accent-border: rgba(74,106,170,0.18);
+}
+html.gender-female {
+  --gender-accent: #aa6a8a;
+  --gender-accent-light: rgba(170,106,138,0.05);
+  --gender-accent-soft: rgba(170,106,138,0.1);
+  --gender-accent-border: rgba(170,106,138,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: #ece8e1;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='3' cy='7' r='0.6' fill='%23ccc8c0'/%3E%3Ccircle cx='17' cy='3' r='0.4' fill='%23d5d1c9'/%3E%3Ccircle cx='31' cy='11' r='0.5' fill='%23c8c4bc'/%3E%3Ccircle cx='47' cy='5' r='0.6' fill='%23d0ccc4'/%3E%3Ccircle cx='56' cy='14' r='0.4' fill='%23ccc8c0'/%3E%3Ccircle cx='8' cy='22' r='0.5' fill='%23d3cfc7'/%3E%3Ccircle cx='24' cy='19' r='0.6' fill='%23c8c4bc'/%3E%3Ccircle cx='39' cy='24' r='0.4' fill='%23d5d1c9'/%3E%3Ccircle cx='53' cy='20' r='0.5' fill='%23ccc8c0'/%3E%3Ccircle cx='13' cy='33' r='0.4' fill='%23d0ccc4'/%3E%3Ccircle cx='28' cy='37' r='0.6' fill='%23c8c4bc'/%3E%3Ccircle cx='44' cy='31' r='0.5' fill='%23d3cfc7'/%3E%3Ccircle cx='58' cy='36' r='0.4' fill='%23ccc8c0'/%3E%3Ccircle cx='5' cy='44' r='0.6' fill='%23d5d1c9'/%3E%3Ccircle cx='21' cy='48' r='0.4' fill='%23c8c4bc'/%3E%3Ccircle cx='36' cy='43' r='0.5' fill='%23d0ccc4'/%3E%3Ccircle cx='50' cy='47' r='0.6' fill='%23ccc8c0'/%3E%3Ccircle cx='10' cy='55' r='0.5' fill='%23d3cfc7'/%3E%3Ccircle cx='33' cy='54' r='0.4' fill='%23c8c4bc'/%3E%3Ccircle cx='46' cy='57' r='0.6' fill='%23d5d1c9'/%3E%3Ccircle cx='57' cy='52' r='0.4' fill='%23ccc8c0'/%3E%3C/svg%3E");
+  color: var(--text-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 0%, rgba(46,61,122,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(232,184,48,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.3) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ─── HEADER BAR ─── */
+.header-bar {
+  background: linear-gradient(135deg, #2e3d7a 0%, #3a4d8e 100%);
+  padding: 20px 0;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 20px rgba(46,61,122,0.15);
+}
+.header-bar .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-icon {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.brand-icon .arrow-gold { color: var(--gold); }
+.brand-icon .arrow-teal { color: var(--teal); }
+.brand-icon .arrow-navy { color: #4a5ca0; }
+.brand-text {
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.brand-text .tsi { 
+  font-size: 1.4rem; 
+  letter-spacing: 0.04em;
+  display: block;
+}
+.brand-text .wp {
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.header-title {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ─── PAGE INTRO ─── */
+.page-intro {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.page-intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.page-intro h1 span { color: var(--gold-dim); }
+.page-intro p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-top: 1px solid rgba(255,255,255,0.8);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  box-shadow:
+    0 2px 8px rgba(46,61,122,0.03),
+    0 8px 24px rgba(46,61,122,0.05),
+    0 16px 40px rgba(46,61,122,0.03),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--bg-light);
+}
+.section-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.section-icon svg { color: var(--gold); }
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+.section-header h2 small {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-left: 8px;
+}
+
+/* ─── GENDER CARDS ─── */
+.gender-cards {
+  display: flex;
+  gap: 14px;
+}
+.gender-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg-light);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  user-select: none;
+}
+.gender-card:hover {
+  border-color: var(--border);
+  background: #fff;
+}
+.gender-card.selected {
+  border-color: var(--gender-accent);
+  background: var(--gender-accent-light);
+  box-shadow: 0 0 0 3px var(--gender-accent-soft);
+}
+.gender-card .icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border-light);
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.gender-card.selected .icon-circle {
+  background: var(--gender-accent);
+}
+.gender-card .icon-circle svg {
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+.gender-card.selected .icon-circle svg { color: #fff; }
+.gender-card .card-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+.gender-card .card-label-en {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.gender-card .check-mark {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.gender-card.selected .check-mark {
+  background: var(--gender-accent);
+  border-color: var(--gender-accent);
+}
+.gender-card .check-mark svg {
+  opacity: 0;
+  color: #fff;
+  transition: opacity var(--transition);
+}
+.gender-card.selected .check-mark svg { opacity: 1; }
+
+/* ─── GENDER ACCENT STRIPE ─── */
+.gender-stripe {
+  height: 3px;
+  background: var(--gender-accent);
+  border-radius: 2px;
+  margin-top: 16px;
+  transition: background var(--transition);
+  opacity: 0;
+}
+.gender-stripe.visible { opacity: 1; }
+
+/* ─── CLUSTER GLASS PANELS ─── */
+.cluster-panel {
+  border-radius: var(--radius-lg);
+  margin-bottom: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.6);
+  border-top: 1px solid rgba(255,255,255,0.8);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow:
+    0 2px 8px rgba(46,61,122,0.04),
+    0 8px 24px rgba(46,61,122,0.06),
+    0 16px 48px rgba(46,61,122,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.cluster-panel:hover {
+  box-shadow:
+    0 2px 8px rgba(46,61,122,0.05),
+    0 10px 28px rgba(46,61,122,0.08),
+    0 20px 56px rgba(46,61,122,0.05),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.cluster-panel:last-child { margin-bottom: 0; }
+.cluster-panel.glass-1 { background: rgba(255,255,255,0.72); }
+.cluster-panel.glass-2 { background: rgba(248,250,255,0.68); }
+.cluster-panel.glass-3 { background: rgba(255,252,248,0.68); }
+.cluster-panel.glass-4 { background: rgba(248,255,252,0.68); }
+.cluster-panel.glass-5 { background: rgba(252,248,255,0.68); }
+.cluster-panel.glass-6 { background: rgba(255,250,248,0.65); }
+
+/* ─── HEIR TABLE (inside each panel) ─── */
+.heir-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.heir-table thead th {
+  background: var(--navy);
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+.heir-table thead th:nth-child(2) {
+  text-align: center;
+  width: 80px;
+}
+.heir-table tbody tr {
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition);
+}
+.heir-table tbody tr:last-child { border-bottom: none; }
+.heir-table tbody tr:hover { background: rgba(46,61,122,0.02); }
+.heir-table tbody tr.has-count { background: var(--gender-accent-light); }
+.heir-table tbody tr.has-count:hover { background: var(--gender-accent-soft); }
+.heir-table td {
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  vertical-align: middle;
+  color: var(--text-body);
+}
+.heir-table td:first-child { font-weight: 500; color: var(--text-dark); }
+.heir-table td:nth-child(2) { text-align: center; width: 80px; }
+.heir-table td:last-child {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.heir-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-right: 6px;
+}
+.heir-name-en {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 1px;
+}
+
+.sub-header td {
+  background: var(--gender-accent-soft);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gender-accent);
+  padding: 7px 14px;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* Count input */
+.count-input {
+  width: 52px;
+  height: 32px;
+  text-align: center;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-dark);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  transition: all var(--transition);
+}
+.count-input:focus {
+  outline: none;
+  border-color: var(--gender-accent);
+  box-shadow: 0 0 0 2px var(--gender-accent-soft);
+}
+.count-input.active {
+  border-color: var(--gender-accent);
+  background: var(--gender-accent-light);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* ─── ESTATE INPUT ─── */
+.estate-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.estate-field {
+  flex: 1;
+  min-width: 260px;
+}
+.estate-field label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-body);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.estate-input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+.estate-input-wrap:focus-within {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 2px rgba(46,61,122,0.1);
+}
+.estate-prefix {
+  padding: 10px 14px;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.88rem;
+  user-select: none;
+}
+.estate-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-dark);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+.estate-input:focus { outline: none; }
+.estate-input::placeholder { color: var(--text-light); }
+
+.note-box {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--gold-soft);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.82rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+.note-box strong { color: var(--navy); }
+
+/* ─── BUTTONS ─── */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+.btn-calculate {
+  padding: 13px 36px;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.01em;
+}
+.btn-calculate:hover {
+  background: var(--navy-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(46,61,122,0.25);
+}
+.btn-calculate:active { transform: translateY(0); }
+
+.btn-reset {
+  padding: 12px 24px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-reset:hover { border-color: #c45c5c; color: #c45c5c; }
+
+/* ─── RESULTS ─── */
+#results-section {
+  display: none;
+  margin-top: 28px;
+  animation: fadeIn 0.4s ease;
+}
+#results-section.visible { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-card {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-top: 1px solid rgba(255,255,255,0.8);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  box-shadow:
+    0 2px 8px rgba(46,61,122,0.03),
+    0 8px 24px rgba(46,61,122,0.06),
+    0 16px 48px rgba(46,61,122,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  margin-bottom: 20px;
+}
+.result-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.result-subtitle {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-bottom: 20px;
+}
+
+.chart-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.chart-container svg { width: 220px; height: 220px; }
+
+/* Result table */
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.result-table thead th {
+  background: var(--navy);
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 12px;
+  text-align: left;
+}
+.result-table thead th.col-fraction,
+.result-table thead th.col-pct {
+  text-align: center;
+}
+.result-table tbody tr {
+  border-bottom: 1px solid var(--border-light);
+}
+.result-table tbody tr:last-child { border-bottom: none; }
+.result-table tbody tr:hover { background: rgba(46,61,122,0.015); }
+.result-table td {
+  padding: 10px 12px;
+  vertical-align: top;
+  color: var(--text-body);
+}
+.result-table .heir-name { font-weight: 600; color: var(--text-dark); }
+.result-table .heir-relation { font-size: 0.72rem; color: var(--text-muted); }
+
+/* Fraction display (stacked numerator/denominator) */
+.frac-display {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1;
+  min-width: 32px;
+  color: var(--navy);
+  font-weight: 600;
+}
+.frac-display .frac-num {
+  padding-bottom: 2px;
+}
+.frac-display .frac-bar {
+  width: 100%;
+  height: 1.5px;
+  background: var(--navy);
+  margin: 1px 0;
+}
+.frac-display .frac-den {
+  padding-top: 2px;
+}
+.frac-display.aul-frac {
+  color: #c45c5c;
+}
+.frac-display.aul-frac .frac-bar {
+  background: #c45c5c;
+}
+
+.pct-display {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  font-weight: 500;
+  text-align: center;
+}
+
+.method-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.method-tag.fardu { background: rgba(46,61,122,0.08); color: var(--navy); }
+.method-tag.asabah { background: rgba(74,158,126,0.15); color: #2d8a62; }
+.method-tag.hijab { background: rgba(196,92,92,0.1); color: #c45c5c; }
+.method-tag.terdinding { background: rgba(136,146,168,0.1); color: var(--text-muted); }
+
+.blocked-row { opacity: 0.5; }
+.blocked-row td { color: var(--text-light); }
+.blocked-row .heir-name { color: var(--text-muted); }
+
+.frac-display.blocked-frac { color: var(--text-light); }
+.frac-display.blocked-frac .frac-bar { background: var(--text-light); }
+
+.baitulmal-row { background: var(--gold-soft); }
+.baitulmal-row td { color: var(--gold-dim); }
+
+.result-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 12px;
+  border-top: 2px solid var(--navy);
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.result-total .amount {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--navy);
+}
+
+/* Notices */
+.notice-box {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.notice-box.special {
+  background: var(--gold-soft);
+  border-left: 3px solid var(--gold);
+  color: var(--text-body);
+}
+.notice-box.aul {
+  background: rgba(196,92,92,0.06);
+  border-left: 3px solid #c45c5c;
+  color: #c45c5c;
+}
+.notice-box strong { color: var(--navy); }
+
+.disclaimer {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.disclaimer strong { color: var(--text-body); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .container { padding: 0 14px 60px; }
+  .header-bar .inner { flex-direction: column; gap: 8px; text-align: center; }
+  .header-title { font-size: 1.1rem; }
+  .gender-cards { flex-direction: column; }
+  .gender-card { padding: 14px 16px; }
+  .heir-table td:last-child, .heir-table thead th:last-child { display: none; }
+  .result-table { font-size: 0.8rem; }
+  .result-table td, .result-table th { padding: 8px 6px; }
+  .estate-row { flex-direction: column; }
+  .section { padding: 18px 16px; }
+}
+
+/* Hide number spinners */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER BAR ═══ -->
+<div class="header-bar">
+  <div class="inner">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="36" height="28" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 24L28 4L36 12L16 24H8Z" fill="var(--gold)" opacity="0.9"/>
+          <path d="M18 20L32 6L36 12L22 22L18 20Z" fill="var(--teal)" opacity="0.85"/>
+          <path d="M24 18L32 10L36 14L28 20L24 18Z" fill="#4a5ca0" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="tsi">TSI</span>
+        <span class="wp">Wealth Planners</span>
+      </div>
+    </div>
+    <div class="header-title">Kalkulator Faraid</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-intro">
+    <h1>Kiraan Pembahagian <span>Faraid</span></h1>
+    <p>Masukkan maklumat si mati dan waris yang hidup untuk mendapatkan pengiraan pembahagian harta pusaka mengikut hukum faraid berdasarkan Al-Quran dan Sunnah.</p>
+  </div>
+
+  <!-- ═══ SECTION 1: SI MATI ═══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h2>Maklumat Si Mati <small>Deceased Information</small></h2>
+    </div>
+
+    <div class="gender-cards" id="gender-cards">
+      <div class="gender-card selected" data-gender="male" onclick="selectGender('male')">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="14" r="5"/><path d="M19 5l-4.5 4.5M19 5h-4M19 5v4"/></svg>
+        </div>
+        <div>
+          <div class="card-label">Lelaki</div>
+          <div class="card-label-en">Male</div>
+        </div>
+        <div class="check-mark">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+      </div>
+      <div class="gender-card" data-gender="female" onclick="selectGender('female')">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="5"/><path d="M12 15v6M9 18h6"/></svg>
+        </div>
+        <div>
+          <div class="card-label">Perempuan</div>
+          <div class="card-label-en">Female</div>
+        </div>
+        <div class="check-mark">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="gender-stripe visible" id="gender-stripe"></div>
+  </div>
+
+  <!-- ═══ SECTION 2: HEIRS ═══ -->
+  <div class="section" style="background:transparent;border:none;box-shadow:none;padding:0;">
+    <div class="section-header" style="padding:0 0 12px 0;">
+      <div class="section-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h2>Waris Yang Hidup <small>Surviving Relatives</small></h2>
+    </div>
+
+    <div id="heir-clusters"></div>
+  </div>
+
+  <!-- ═══ SECTION 3: ESTATE ═══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <h2>Harta Pusaka <small>Estate Value</small></h2>
+    </div>
+    <div class="estate-row">
+      <div class="estate-field">
+        <label>Jumlah Harta Pusaka Bersih (selepas tolak hutang, kos jenazah, wasiat)</label>
+        <div class="estate-input-wrap">
+          <span class="estate-prefix">RM</span>
+          <input type="text" class="estate-input" id="inp-estate" placeholder="0.00" oninput="formatCurrency(this)">
+        </div>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong>Nota:</strong> Nilai ini hendaklah merupakan baki harta pusaka setelah ditolak kos pengurusan jenazah, hutang si mati, harta sepencarian (jika ada), dan wasiat (maksimum 1/3). Pembahagian faraid dikira atas baki selepas semua tolakan.
+    </div>
+  </div>
+
+  <!-- ═══ BUTTONS ═══ -->
+  <div class="btn-row">
+    <button class="btn-calculate" onclick="calculateFaraid()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+      Kira Pembahagian
+    </button>
+    <button class="btn-reset" onclick="resetAll()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+      Set Semula
+    </button>
+  </div>
+
+  <!-- ═══ RESULTS ═══ -->
+  <div id="results-section">
+    <div class="section-header" style="margin-top:8px">
+      <div class="section-icon" style="background:var(--gold)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h2>Keputusan Pembahagian <small>Distribution Results</small></h2>
+    </div>
+
+    <div class="result-card">
+      <div id="special-case-container"></div>
+      <div id="aul-notice-container"></div>
+
+      <div class="chart-container" id="result-chart"></div>
+
+      <table class="result-table" id="result-table">
+        <thead>
+          <tr>
+            <th>Waris</th>
+            <th class="col-fraction" style="text-align:center">Pecahan</th>
+            <th class="col-pct" style="text-align:center">Peratus</th>
+            <th>Kaedah</th>
+            <th>Nilai (RM)</th>
+          </tr>
+        </thead>
+        <tbody id="result-tbody"></tbody>
+      </table>
+      <div class="result-total" id="result-total"></div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Penafian:</strong> Pengiraan kalkulator faraid ini adalah untuk tujuan rujukan dan pendidikan sahaja. Ia tidak sah untuk digunakan dalam tuntutan harta pusaka dan perbicaraan di mahkamah. Pengguna digalakkan untuk membuat semakan dengan pihak yang berkenaan seperti Mahkamah Syariah, Pejabat Tanah, atau penasihat harta pusaka Islam yang bertauliah.
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// GENDER SELECTION
+// ═══════════════════════════════════════════════════
+let currentGender = 'male';
+
+function selectGender(g) {
+  currentGender = g;
+  document.querySelectorAll('.gender-card').forEach(c => {
+    c.classList.toggle('selected', c.dataset.gender === g);
+  });
+  document.documentElement.className = 'gender-' + g;
+  document.getElementById('gender-stripe').classList.add('visible');
+  renderHeirTable();
+}
+
+// ═══════════════════════════════════════════════════
+// HEIR DEFINITIONS — 29 categories
+// ═══════════════════════════════════════════════════
+const HEIRS = [
+  // ── Kluster 1: Waris Utama ──
+  { cluster: 1, cat: 'Pasangan', id: 'husband', bm: 'Suami', en: 'Husband', qual: 'Mesti berkahwin secara sah. Perkahwinan rahsia atau tidak didaftarkan tidak layak.', max: 1, showIf: g => g === 'female' },
+  { cluster: 1, cat: 'Pasangan', id: 'wives', bm: 'Isteri', en: 'Wives', qual: 'Sehingga 4 isteri yang sah layak. Isteri dalam tempoh iddah talak raj\'ie juga layak.', max: 4, showIf: g => g === 'male' },
+  { cluster: 1, cat: 'Anak', id: 'sons', bm: 'Anak Lelaki', en: 'Sons', qual: 'Anak angkat, anak tiri, atau anak tidak sah taraf tidak layak.' },
+  { cluster: 1, cat: 'Anak', id: 'daughters', bm: 'Anak Perempuan', en: 'Daughters', qual: 'Anak angkat, anak tiri, atau anak tidak sah taraf tidak layak.' },
+  { cluster: 1, cat: 'Cucu (dari Anak Lelaki)', id: 'grandsons', bm: 'Cucu Lelaki', en: 'Grandsons', qual: 'Hanya cucu dari anak lelaki yang layak. Cucu dari anak perempuan tidak layak.' },
+  { cluster: 1, cat: 'Cucu (dari Anak Lelaki)', id: 'granddaughters', bm: 'Cucu Perempuan', en: 'Granddaughters', qual: 'Hanya cucu dari anak lelaki yang layak. Cucu dari anak perempuan tidak layak.' },
+  { cluster: 1, cat: 'Ibu Bapa', id: 'father', bm: 'Bapa', en: 'Father', qual: 'Bapa tidak sah taraf atau bapa tiri tidak layak.', max: 1 },
+  { cluster: 1, cat: 'Ibu Bapa', id: 'mother', bm: 'Ibu', en: 'Mother', qual: 'Ibu tidak sah taraf atau ibu tiri tidak layak.', max: 1 },
+  // ── Kluster 2: Datuk / Nenek ──
+  { cluster: 2, cat: 'Datuk / Nenek', id: 'grandfather', bm: 'Datuk Sebelah Bapa', en: 'Paternal Grandfather', qual: 'Hanya bapa kepada bapa yang layak. Bapa kepada ibu tidak layak.', max: 1 },
+  { cluster: 2, cat: 'Datuk / Nenek', id: 'p-grandmother', bm: 'Nenek Sebelah Bapa', en: 'Paternal Grandmother', qual: 'Ibu kepada bapa.', max: 1 },
+  { cluster: 2, cat: 'Datuk / Nenek', id: 'm-grandmother', bm: 'Nenek Sebelah Ibu', en: 'Maternal Grandmother', qual: 'Ibu kepada ibu.', max: 1 },
+  // ── Kluster 3: Saudara ──
+  { cluster: 3, cat: 'Saudara Seibu Sebapa', id: 'full-brothers', bm: 'Saudara Seibu Sebapa Lelaki', en: 'Full Brothers', qual: 'Saudara yang berkongsi bapa dan ibu yang sama dengan si mati.' },
+  { cluster: 3, cat: 'Saudara Seibu Sebapa', id: 'full-sisters', bm: 'Saudara Seibu Sebapa Perempuan', en: 'Full Sisters', qual: 'Saudara yang berkongsi bapa dan ibu yang sama dengan si mati.' },
+  { cluster: 3, cat: 'Saudara Sebapa', id: 'p-half-brothers', bm: 'Saudara Sebapa Lelaki', en: 'Paternal Brothers', qual: 'Saudara yang berkongsi bapa yang sama tetapi berlainan ibu.' },
+  { cluster: 3, cat: 'Saudara Sebapa', id: 'p-half-sisters', bm: 'Saudara Sebapa Perempuan', en: 'Paternal Sisters', qual: 'Saudara yang berkongsi bapa yang sama tetapi berlainan ibu.' },
+  { cluster: 3, cat: 'Saudara Seibu', id: 'm-half-brothers', bm: 'Saudara Seibu Lelaki', en: 'Maternal Brothers', qual: 'Saudara yang berkongsi ibu yang sama tetapi berlainan bapa.' },
+  { cluster: 3, cat: 'Saudara Seibu', id: 'm-half-sisters', bm: 'Saudara Seibu Perempuan', en: 'Maternal Sisters', qual: 'Saudara yang berkongsi ibu yang sama tetapi berlainan bapa.' },
+  // ── Kluster 4: Anak Saudara / Cucu Saudara ──
+  { cluster: 4, cat: 'Anak Saudara', id: 'nephews-full', bm: 'Anak Saudara Seibu Sebapa Lelaki', en: 'Full Nephews', qual: 'Anak lelaki kepada saudara lelaki seibu sebapa. Anak saudara perempuan tidak layak.' },
+  { cluster: 4, cat: 'Anak Saudara', id: 'nephews-paternal', bm: 'Anak Saudara Sebapa Lelaki', en: 'Paternal Nephews', qual: 'Anak lelaki kepada saudara lelaki sebapa. Anak perempuan tidak layak.' },
+  { cluster: 4, cat: 'Cucu Saudara', id: 'nephews-full-sons', bm: 'Cucu Saudara Seibu Sebapa Lelaki', en: "Full Nephew's Sons", qual: 'Anak lelaki kepada anak saudara seibu sebapa lelaki.' },
+  { cluster: 4, cat: 'Cucu Saudara', id: 'nephews-paternal-sons', bm: 'Cucu Saudara Sebapa Lelaki', en: "Paternal Nephew's Sons", qual: 'Anak lelaki kepada anak saudara sebapa lelaki.' },
+  // ── Kluster 5: Bapa Saudara ──
+  { cluster: 5, cat: 'Bapa Saudara', id: 'full-uncle', bm: 'Bapa Saudara Seibu Sebapa', en: 'Full Paternal Uncles', qual: 'Saudara lelaki seibu sebapa kepada bapa.' },
+  { cluster: 5, cat: 'Bapa Saudara', id: 'p-uncle', bm: 'Bapa Saudara Sebapa', en: 'Paternal Paternal Uncles', qual: 'Saudara lelaki sebapa kepada bapa.' },
+  // ── Kluster 6: Sepupu ──
+  { cluster: 6, cat: 'Sepupu', id: 'cousin-full', bm: 'Sepupu Seibu Sebapa Lelaki', en: 'Full Cousins', qual: 'Anak lelaki kepada bapa saudara seibu sebapa.' },
+  { cluster: 6, cat: 'Sepupu', id: 'cousin-paternal', bm: 'Sepupu Sebapa Lelaki', en: 'Paternal Cousins', qual: 'Anak lelaki kepada bapa saudara sebapa.' },
+  { cluster: 6, cat: 'Anak Sepupu', id: 'cousin-full-sons', bm: 'Anak Sepupu Seibu Sebapa Lelaki', en: "Full Cousin's Sons", qual: 'Anak lelaki kepada sepupu seibu sebapa lelaki.' },
+  { cluster: 6, cat: 'Anak Sepupu', id: 'cousin-paternal-sons', bm: 'Anak Sepupu Sebapa Lelaki', en: "Paternal Cousin's Sons", qual: 'Anak lelaki kepada sepupu sebapa lelaki.' },
+  { cluster: 6, cat: 'Cucu Sepupu', id: 'cousin-full-grandsons', bm: 'Cucu Sepupu Seibu Sebapa Lelaki', en: "Full Cousin's Grandsons", qual: 'Cucu lelaki kepada sepupu seibu sebapa lelaki.' },
+  { cluster: 6, cat: 'Cucu Sepupu', id: 'cousin-paternal-grandsons', bm: 'Cucu Sepupu Sebapa Lelaki', en: "Paternal Cousin's Grandsons", qual: 'Cucu lelaki kepada sepupu sebapa lelaki.' },
+];
+
+// ═══════════════════════════════════════════════════
+// RENDER HEIR TABLE
+// ═══════════════════════════════════════════════════
+function renderHeirTable() {
+  const container = document.getElementById('heir-clusters');
+  // Save current values
+  const saved = {};
+  document.querySelectorAll('.count-input').forEach(el => {
+    saved[el.id] = el.value;
+  });
+
+  container.innerHTML = '';
+  let num = 0;
+
+  // Group heirs by cluster
+  const clusters = {};
+  HEIRS.forEach(h => {
+    if (h.showIf && !h.showIf(currentGender)) return;
+    if (!clusters[h.cluster]) clusters[h.cluster] = [];
+    clusters[h.cluster].push(h);
+  });
+
+  Object.keys(clusters).forEach(clusterNum => {
+    const items = clusters[clusterNum];
+    const panel = document.createElement('div');
+    panel.className = `cluster-panel glass-${clusterNum}`;
+
+    let tableHTML = '<table class="heir-table"><thead><tr><th>Nama Waris</th><th>Bilangan</th><th>Kelayakan</th></tr></thead><tbody>';
+
+    let lastCat = '';
+    items.forEach(h => {
+      if (h.cat !== lastCat) {
+        lastCat = h.cat;
+        tableHTML += `<tr class="sub-header"><td colspan="3">${h.cat}</td></tr>`;
+      }
+      num++;
+      const inputId = 'inp-' + h.id;
+      const savedVal = saved[inputId] || '0';
+      const isActive = parseInt(savedVal) > 0;
+      tableHTML += `<tr id="row-${h.id}" class="${isActive ? 'has-count' : ''}">
+        <td><span class="heir-num">${num})</span>${h.bm}<span class="heir-name-en">${h.en}</span></td>
+        <td><input type="number" class="count-input${isActive ? ' active' : ''}" id="${inputId}" value="${savedVal}" min="0" max="${h.max || 20}" onchange="clampInput(this,${h.max||20})" oninput="highlightRow(this)"></td>
+        <td>${h.qual}</td>
+      </tr>`;
+    });
+
+    tableHTML += '</tbody></table>';
+    panel.innerHTML = tableHTML;
+    container.appendChild(panel);
+  });
+}
+
+function clampInput(el, max) {
+  let v = parseInt(el.value) || 0;
+  if (v < 0) v = 0;
+  if (v > max) v = max;
+  el.value = v;
+  highlightRow(el);
+}
+
+function highlightRow(el) {
+  const v = parseInt(el.value) || 0;
+  const row = el.closest('tr');
+  el.classList.toggle('active', v > 0);
+  row.classList.toggle('has-count', v > 0);
+}
+
+function getVal(id) {
+  const el = document.getElementById('inp-' + id);
+  return el ? (parseInt(el.value) || 0) : 0;
+}
+
+function formatCurrency(el) { el.value = el.value.replace(/[^0-9.]/g, ''); }
+
+function resetAll() {
+  document.querySelectorAll('.count-input').forEach(el => { el.value = 0; el.classList.remove('active'); });
+  document.querySelectorAll('.has-count').forEach(el => el.classList.remove('has-count'));
+  document.getElementById('inp-estate').value = '';
+  document.getElementById('results-section').classList.remove('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════════════
+// FARAID ENGINE
+// ═══════════════════════════════════════════════════
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+function lcm(a, b) { return (a / gcd(a, b)) * b; }
+
+class Frac {
+  constructor(n, d = 1) {
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(Math.abs(n), Math.abs(d));
+    this.n = n / g;
+    this.d = d / g;
+  }
+  add(f) { return new Frac(this.n * f.d + f.n * this.d, this.d * f.d); }
+  sub(f) { return new Frac(this.n * f.d - f.n * this.d, this.d * f.d); }
+  mul(f) { return new Frac(this.n * f.n, this.d * f.d); }
+  div(f) { return new Frac(this.n * f.d, this.d * f.n); }
+  toNum() { return this.n / this.d; }
+  isZero() { return this.n === 0; }
+  gt(f) { return this.n * f.d > f.n * this.d; }
+  toString() {
+    if (this.n === 0) return '0';
+    if (this.d === 1) return '' + this.n;
+    return this.n + '/' + this.d;
+  }
+}
+
+const F = (n, d) => new Frac(n, d || 1);
+const ZERO = F(0);
+const ONE = F(1);
+
+function calculateFaraid() {
+  const husband = getVal('husband');
+  const wives = getVal('wives');
+  const sons = getVal('sons');
+  const daughters = getVal('daughters');
+  const grandsons = getVal('grandsons');
+  const granddaughters = getVal('granddaughters');
+  const hasFather = getVal('father') > 0;
+  const hasMother = getVal('mother') > 0;
+  const hasGrandfather = getVal('grandfather') > 0;
+  const hasPGM = getVal('p-grandmother') > 0;
+  const hasMGM = getVal('m-grandmother') > 0;
+  const fullBrothers = getVal('full-brothers');
+  const fullSisters = getVal('full-sisters');
+  const pHB = getVal('p-half-brothers');
+  const pHS = getVal('p-half-sisters');
+  const mHB = getVal('m-half-brothers');
+  const mHS = getVal('m-half-sisters');
+  const nephFull = getVal('nephews-full');
+  const nephPat = getVal('nephews-paternal');
+  const nephFullSons = getVal('nephews-full-sons');
+  const nephPatSons = getVal('nephews-paternal-sons');
+  const uncFull = getVal('full-uncle');
+  const uncPat = getVal('p-uncle');
+  const cousFull = getVal('cousin-full');
+  const cousPat = getVal('cousin-paternal');
+  const cousFullSons = getVal('cousin-full-sons');
+  const cousPatSons = getVal('cousin-paternal-sons');
+  const cousFullGS = getVal('cousin-full-grandsons');
+  const cousPatGS = getVal('cousin-paternal-grandsons');
+
+  const hasHusband = (currentGender === 'female' && husband > 0);
+  const numWives = (currentGender === 'male') ? wives : 0;
+  const estateStr = document.getElementById('inp-estate').value.replace(/[^0-9.]/g, '');
+  const estate = parseFloat(estateStr) || 0;
+
+  const hasMaleDesc = (sons > 0 || grandsons > 0);
+  const hasDesc = (sons > 0 || daughters > 0 || grandsons > 0 || granddaughters > 0);
+  const pluralSib = (fullBrothers + fullSisters + pHB + pHS + mHB + mHS) >= 2;
+
+  // Validate
+  let total = husband+wives+sons+daughters+grandsons+granddaughters+(hasFather?1:0)+(hasMother?1:0)+
+    (hasGrandfather?1:0)+(hasPGM?1:0)+(hasMGM?1:0)+fullBrothers+fullSisters+pHB+pHS+mHB+mHS+
+    nephFull+nephPat+nephFullSons+nephPatSons+uncFull+uncPat+cousFull+cousPat+cousFullSons+cousPatSons+cousFullGS+cousPatGS;
+  if (total === 0) { alert('Sila masukkan sekurang-kurangnya seorang waris.'); return; }
+
+  let results = [];
+  let specialCases = [];
+  let aulApplied = false;
+
+  // ─── SPOUSE ───
+  if (hasHusband) results.push({ name:'Suami', nameEn:'Husband', fraction: hasDesc?F(1,4):F(1,2), method:'fardu', count:1 });
+  if (numWives > 0) results.push({ name:'Isteri', nameEn:'Wife/Wives', fraction: hasDesc?F(1,8):F(1,4), method:'fardu', count:numWives, note: numWives>1?'Berkongsi sama rata':'' });
+
+  // ─── Umariyyatain ───
+  const isUmar = hasMother && hasFather && (hasHusband||numWives>0) && !hasDesc && !pluralSib
+    && grandsons===0 && granddaughters===0 && fullBrothers===0 && fullSisters===0
+    && pHB===0 && pHS===0 && mHB===0 && mHS===0 && !hasGrandfather;
+
+  if (isUmar) {
+    specialCases.push('Umariyyatain / Gharrawain');
+    let sp = results[0].fraction;
+    let rem = ONE.sub(sp);
+    let mSh = rem.mul(F(1,3));
+    results.push({ name:'Ibu', nameEn:'Mother', fraction:mSh, method:'fardu', count:1, note:'1/3 baki (Umariyyatain)' });
+    results.push({ name:'Bapa', nameEn:'Father', fraction:ONE.sub(sp).sub(mSh), method:'asabah', count:1 });
+  } else {
+    if (hasMother) {
+      if (hasDesc) results.push({ name:'Ibu', nameEn:'Mother', fraction:F(1,6), method:'fardu', count:1 });
+      else if (pluralSib) results.push({ name:'Ibu', nameEn:'Mother', fraction:F(1,6), method:'fardu', count:1, note:'Terdinding kurang oleh saudara berbilang' });
+      else results.push({ name:'Ibu', nameEn:'Mother', fraction:F(1,3), method:'fardu', count:1 });
+    }
+
+    if (hasFather) {
+      if (sons>0||grandsons>0) results.push({ name:'Bapa', nameEn:'Father', fraction:F(1,6), method:'fardu', count:1 });
+      else if (daughters>0||granddaughters>0) results.push({ name:'Bapa', nameEn:'Father', fraction:F(1,6), method:'fardu', count:1, note:'+ asabah (baki)', isComplex:true, fatherAsabah:true });
+      else results.push({ name:'Bapa', nameEn:'Father', fraction:null, method:'asabah', count:1, pendingAsabah:true });
+    }
+
+    if (daughters>0 && sons===0) {
+      results.push({ name:'Anak Perempuan', nameEn:daughters===1?'Daughter':'Daughters', fraction:daughters===1?F(1,2):F(2,3), method:'fardu', count:daughters, note:daughters>1?'Berkongsi sama rata':'' });
+    }
+    if (sons>0) {
+      let p = sons*2+daughters;
+      results.push({ name:'Anak', nameEn:'Children', fraction:null, method:'asabah', count:sons+daughters,
+        note:sons+' lelaki'+(daughters>0?', '+daughters+' perempuan. L = 2x P':''), pendingAsabah:true, parts:p, maleCount:sons, femaleCount:daughters, isMixed:daughters>0 });
+    }
+
+    if (granddaughters>0 && grandsons===0 && sons===0) {
+      if (daughters===0) results.push({ name:'Cucu Perempuan', nameEn:'Granddaughter(s)', fraction:granddaughters===1?F(1,2):F(2,3), method:'fardu', count:granddaughters, note:granddaughters>1?'Berkongsi sama rata':'' });
+      else if (daughters===1) results.push({ name:'Cucu Perempuan', nameEn:'Granddaughter(s)', fraction:F(1,6), method:'fardu', count:granddaughters, note:'Penyempurna 2/3' });
+    }
+    if (grandsons>0 && sons===0) {
+      let p = grandsons*2+granddaughters;
+      results.push({ name:'Cucu', nameEn:'Grandchildren (from son)', fraction:null, method:'asabah', count:grandsons+granddaughters,
+        note:grandsons+' lelaki'+(granddaughters>0?', '+granddaughters+' perempuan':''), pendingAsabah:true, parts:p, maleCount:grandsons, femaleCount:granddaughters, isMixed:granddaughters>0 });
+    }
+
+    if (hasGrandfather && !hasFather) {
+      if (hasMaleDesc) results.push({ name:'Datuk', nameEn:'Grandfather', fraction:F(1,6), method:'fardu', count:1 });
+      else if (daughters>0||granddaughters>0) results.push({ name:'Datuk', nameEn:'Grandfather', fraction:F(1,6), method:'fardu', count:1, note:'+ asabah (baki)', isComplex:true, fatherAsabah:true });
+      else results.push({ name:'Datuk', nameEn:'Grandfather', fraction:null, method:'asabah', count:1, pendingAsabah:true });
+    }
+
+    let gm = 0;
+    if (hasPGM && !hasMother && !hasFather) gm++;
+    if (hasMGM && !hasMother) gm++;
+    if (gm > 0) results.push({ name:'Nenek', nameEn:'Grandmother(s)', fraction:F(1,6), method:'fardu', count:gm, note:gm>1?'Berkongsi 1/6':'' });
+
+    if ((mHB+mHS)>0 && !hasFather && !hasGrandfather && !hasDesc) {
+      let t = mHB+mHS;
+      results.push({ name:'Saudara Seibu', nameEn:'Maternal Half-Sibling'+(t>1?'s':''), fraction:t===1?F(1,6):F(1,3), method:'fardu', count:t, note:t>1?'Berkongsi sama rata (L=P)':'' });
+    }
+
+    if (!hasFather && sons===0 && grandsons===0) {
+      if (fullBrothers>0||fullSisters>0) {
+        if (fullBrothers>0) {
+          let p = fullBrothers*2+fullSisters;
+          results.push({ name:'Saudara Seibu Sebapa', nameEn:'Full Siblings', fraction:null, method:'asabah', count:fullBrothers+fullSisters,
+            note:fullBrothers+' L'+(fullSisters>0?', '+fullSisters+' P':''), pendingAsabah:true, parts:p, maleCount:fullBrothers, femaleCount:fullSisters, isMixed:fullSisters>0 });
+        } else {
+          let hasFemFardu = (daughters>0||granddaughters>0);
+          if (hasFemFardu) results.push({ name:'Saudara Seibu Sebapa P', nameEn:'Full Sister(s)', fraction:null, method:'asabah', count:fullSisters, note:'Asabah bersama anak/cucu perempuan', pendingAsabah:true, parts:fullSisters });
+          else results.push({ name:'Saudara Seibu Sebapa P', nameEn:'Full Sister(s)', fraction:fullSisters===1?F(1,2):F(2,3), method:'fardu', count:fullSisters, note:fullSisters>1?'Berkongsi sama rata':'' });
+        }
+      }
+
+      if (fullBrothers===0) {
+        if (pHB>0||pHS>0) {
+          if (pHB>0) {
+            let p = pHB*2+pHS;
+            results.push({ name:'Saudara Sebapa', nameEn:'Paternal Half-Siblings', fraction:null, method:'asabah', count:pHB+pHS,
+              note:pHB+' L'+(pHS>0?', '+pHS+' P':''), pendingAsabah:true, parts:p, maleCount:pHB, femaleCount:pHS, isMixed:pHS>0 });
+          } else {
+            let hasFemFardu = (daughters>0||granddaughters>0);
+            if (hasFemFardu) results.push({ name:'Saudara Sebapa P', nameEn:'Paternal Half-Sister(s)', fraction:null, method:'asabah', count:pHS, note:'Asabah bersama anak/cucu perempuan', pendingAsabah:true, parts:pHS });
+            else if (fullSisters===1) results.push({ name:'Saudara Sebapa P', nameEn:'Paternal Half-Sister(s)', fraction:F(1,6), method:'fardu', count:pHS, note:'Penyempurna 2/3' });
+            else if (fullSisters>=2) { /* blocked */ }
+            else results.push({ name:'Saudara Sebapa P', nameEn:'Paternal Half-Sister(s)', fraction:pHS===1?F(1,2):F(2,3), method:'fardu', count:pHS, note:pHS>1?'Berkongsi sama rata':'' });
+          }
+        }
+      }
+    }
+
+    // ─── RESIDUAL ASABAH CHAIN ───
+    const chain = [
+      { c:nephFull, nm:'Anak Saudara Seibu Sebapa Lelaki', en:'Full Nephews' },
+      { c:nephPat, nm:'Anak Saudara Sebapa Lelaki', en:'Paternal Nephews' },
+      { c:nephFullSons, nm:'Cucu Saudara Seibu Sebapa Lelaki', en:"Full Nephew's Sons" },
+      { c:nephPatSons, nm:'Cucu Saudara Sebapa Lelaki', en:"Paternal Nephew's Sons" },
+      { c:uncFull, nm:'Bapa Saudara Seibu Sebapa', en:'Full Paternal Uncle' },
+      { c:uncPat, nm:'Bapa Saudara Sebapa', en:'Paternal Half Uncle' },
+      { c:cousFull, nm:'Sepupu Seibu Sebapa Lelaki', en:'Full Cousins' },
+      { c:cousPat, nm:'Sepupu Sebapa Lelaki', en:'Paternal Cousins' },
+      { c:cousFullSons, nm:'Anak Sepupu Seibu Sebapa Lelaki', en:"Full Cousin's Sons" },
+      { c:cousPatSons, nm:'Anak Sepupu Sebapa Lelaki', en:"Paternal Cousin's Sons" },
+      { c:cousFullGS, nm:'Cucu Sepupu Seibu Sebapa Lelaki', en:"Full Cousin's Grandsons" },
+      { c:cousPatGS, nm:'Cucu Sepupu Sebapa Lelaki', en:"Paternal Cousin's Grandsons" },
+    ];
+    let hasAsabah = results.some(r => r.method==='asabah' && !r.fatherAsabah);
+    let fgAsabah = results.some(r => (r.name==='Bapa'||r.name==='Datuk') && (r.method==='asabah'||r.fatherAsabah));
+    if (!hasAsabah && !fgAsabah && !hasFather && sons===0 && grandsons===0 && fullBrothers===0 && pHB===0) {
+      let sisAsabah = results.some(r => r.name&&r.name.includes('Seibu Sebapa')&&r.method==='asabah');
+      if (!sisAsabah) {
+        for (const a of chain) {
+          if (a.c > 0) { results.push({ name:a.nm, nameEn:a.en, fraction:null, method:'asabah', count:a.c, pendingAsabah:true, parts:a.c }); break; }
+        }
+      }
+    }
+  }
+
+  // ═══ RESOLVE ═══
+  let farduTot = ZERO;
+  results.forEach(r => { if (r.fraction && !r.pendingAsabah) farduTot = farduTot.add(r.fraction); });
+  let fE = results.find(r => r.fatherAsabah);
+  if (fE && fE.fraction) farduTot = farduTot.add(fE.fraction);
+  let rem = ONE.sub(farduTot);
+  if (rem.n < 0) rem = ZERO;
+
+  if (fE && fE.fatherAsabah) { fE.fraction = fE.fraction.add(rem); fE.note = '1/6 fardu + baki asabah'; rem = ZERO; }
+
+  let asabahE = results.filter(r => r.pendingAsabah);
+  if (asabahE.length > 0 && rem.gt(ZERO)) {
+    asabahE[0].fraction = rem; asabahE[0].pendingAsabah = false;
+    for (let i=1;i<asabahE.length;i++) asabahE[i].fraction = ZERO;
+  } else if (asabahE.length > 0) { asabahE.forEach(a => { a.fraction = ZERO; }); }
+
+  ['Bapa','Datuk'].forEach(nm => {
+    let e = results.find(r => r.name===nm && r.pendingAsabah);
+    if (e) { e.fraction = rem.gt(ZERO)?rem:ZERO; e.pendingAsabah=false; rem=ZERO; }
+  });
+
+  // 'Aul
+  let totSh = ZERO;
+  results.forEach(r => { if (r.fraction) totSh = totSh.add(r.fraction); });
+  if (totSh.gt(ONE)) {
+    aulApplied = true;
+    results.forEach(r => {
+      if (r.fraction && !r.fraction.isZero()) { r.originalFraction = r.fraction.toString(); r.fraction = r.fraction.div(totSh); }
+    });
+  }
+
+  // ═══ SPLIT MIXED ASABAH INTO SEPARATE MALE/FEMALE ROWS ═══
+  let splitResults = [];
+  results.forEach(r => {
+    if (r.isMixed && r.maleCount && r.femaleCount && r.fraction && !r.fraction.isZero()) {
+      // Calculate per-share fraction: total / parts
+      const perShare = r.fraction.div(F(r.parts));
+      const maleFrac = perShare.mul(F(2)); // each male gets 2 shares
+      const femaleFrac = perShare; // each female gets 1 share
+
+      // Determine names based on heir type
+      let mName, mEn, fName, fEn;
+      const nm = r.name.toLowerCase();
+      if (nm.includes('anak') && !nm.includes('saudara') && !nm.includes('sepupu')) {
+        mName = 'Anak Lelaki'; mEn = 'Son'; fName = 'Anak Perempuan'; fEn = 'Daughter';
+      } else if (nm.includes('cucu') && !nm.includes('saudara') && !nm.includes('sepupu')) {
+        mName = 'Cucu Lelaki'; mEn = 'Grandson'; fName = 'Cucu Perempuan'; fEn = 'Granddaughter';
+      } else if (nm.includes('seibu sebapa')) {
+        mName = 'Saudara Seibu Sebapa Lelaki'; mEn = 'Full Brother'; fName = 'Saudara Seibu Sebapa Perempuan'; fEn = 'Full Sister';
+      } else if (nm.includes('saudara sebapa')) {
+        mName = 'Saudara Sebapa Lelaki'; mEn = 'Paternal Half-Brother'; fName = 'Saudara Sebapa Perempuan'; fEn = 'Paternal Half-Sister';
+      } else {
+        mName = r.name + ' Lelaki'; mEn = r.nameEn + ' (M)'; fName = r.name + ' Perempuan'; fEn = r.nameEn + ' (F)';
+      }
+
+      // Push individual male entries
+      for (let m = 0; m < r.maleCount; m++) {
+        splitResults.push({ name: mName, nameEn: mEn, fraction: maleFrac, method: r.method, count: 1,
+          note: r.maleCount > 1 ? `${m+1} daripada ${r.maleCount} orang` : '', originalFraction: r.originalFraction });
+      }
+      // Push individual female entries
+      for (let f = 0; f < r.femaleCount; f++) {
+        splitResults.push({ name: fName, nameEn: fEn, fraction: femaleFrac, method: r.method, count: 1,
+          note: r.femaleCount > 1 ? `${f+1} daripada ${r.femaleCount} orang` : '', originalFraction: r.originalFraction });
+      }
+    } else {
+      splitResults.push(r);
+    }
+  });
+  results = splitResults;
+
+  // Baitulmal
+  let finTot = ZERO;
+  results.forEach(r => { if (r.fraction) finTot = finTot.add(r.fraction); });
+  let bmFrac = ONE.sub(finTot);
+  if (bmFrac.n > 0 && bmFrac.toNum() > 0.001) results.push({ name:'Baitulmal', nameEn:'Baitulmal', fraction:bmFrac, method:'baitulmal', count:1, note:'Baki harta diserahkan ke Baitulmal' });
+
+  results = results.filter(r => r.fraction && !r.fraction.isZero());
+
+  // ═══ ADD BLOCKED HEIRS (selected but not in results) ═══
+  // Build a map of heir names already in results
+  const inResults = new Set(results.map(r => r.name));
+
+  // Check all selected heirs — if they have count > 0 but aren't in results, they're blocked
+  const blockedMap = [
+    { id:'husband', bm:'Suami', en:'Husband', cond: hasHusband },
+    { id:'wives', bm:'Isteri', en:'Wife/Wives', cond: numWives > 0 },
+    { id:'sons', bm:'Anak Lelaki', en:'Sons', cond: sons > 0 },
+    { id:'daughters', bm:'Anak Perempuan', en:'Daughters', cond: daughters > 0 },
+    { id:'grandsons', bm:'Cucu Lelaki', en:'Grandsons', cond: grandsons > 0 },
+    { id:'granddaughters', bm:'Cucu Perempuan', en:'Granddaughters', cond: granddaughters > 0 },
+    { id:'father', bm:'Bapa', en:'Father', cond: hasFather },
+    { id:'mother', bm:'Ibu', en:'Mother', cond: hasMother },
+    { id:'grandfather', bm:'Datuk', en:'Paternal Grandfather', cond: hasGrandfather },
+    { id:'p-grandmother', bm:'Nenek Sebelah Bapa', en:'Paternal Grandmother', cond: hasPGM, also:'Nenek' },
+    { id:'m-grandmother', bm:'Nenek Sebelah Ibu', en:'Maternal Grandmother', cond: hasMGM, also:'Nenek' },
+    { id:'full-brothers', bm:'Saudara Seibu Sebapa Lelaki', en:'Full Brothers', cond: fullBrothers > 0 },
+    { id:'full-sisters', bm:'Saudara Seibu Sebapa Perempuan', en:'Full Sisters', cond: fullSisters > 0 },
+    { id:'p-half-brothers', bm:'Saudara Sebapa Lelaki', en:'Paternal Brothers', cond: pHB > 0 },
+    { id:'p-half-sisters', bm:'Saudara Sebapa Perempuan', en:'Paternal Sisters', cond: pHS > 0 },
+    { id:'m-half-brothers', bm:'Saudara Seibu Lelaki', en:'Maternal Brothers', cond: mHB > 0 },
+    { id:'m-half-sisters', bm:'Saudara Seibu Perempuan', en:'Maternal Sisters', cond: mHS > 0 },
+    { id:'nephews-full', bm:'Anak Saudara Seibu Sebapa Lelaki', en:'Full Nephews', cond: nephFull > 0 },
+    { id:'nephews-paternal', bm:'Anak Saudara Sebapa Lelaki', en:'Paternal Nephews', cond: nephPat > 0 },
+    { id:'nephews-full-sons', bm:'Cucu Saudara Seibu Sebapa Lelaki', en:"Full Nephew's Sons", cond: nephFullSons > 0 },
+    { id:'nephews-paternal-sons', bm:'Cucu Saudara Sebapa Lelaki', en:"Paternal Nephew's Sons", cond: nephPatSons > 0 },
+    { id:'full-uncle', bm:'Bapa Saudara Seibu Sebapa', en:'Full Paternal Uncle', cond: uncFull > 0 },
+    { id:'p-uncle', bm:'Bapa Saudara Sebapa', en:'Paternal Half Uncle', cond: uncPat > 0 },
+    { id:'cousin-full', bm:'Sepupu Seibu Sebapa Lelaki', en:'Full Cousins', cond: cousFull > 0 },
+    { id:'cousin-paternal', bm:'Sepupu Sebapa Lelaki', en:'Paternal Cousins', cond: cousPat > 0 },
+    { id:'cousin-full-sons', bm:'Anak Sepupu Seibu Sebapa Lelaki', en:"Full Cousin's Sons", cond: cousFullSons > 0 },
+    { id:'cousin-paternal-sons', bm:'Anak Sepupu Sebapa Lelaki', en:"Paternal Cousin's Sons", cond: cousPatSons > 0 },
+    { id:'cousin-full-grandsons', bm:'Cucu Sepupu Seibu Sebapa Lelaki', en:"Full Cousin's Grandsons", cond: cousFullGS > 0 },
+    { id:'cousin-paternal-grandsons', bm:'Cucu Sepupu Sebapa Lelaki', en:"Paternal Cousin's Grandsons", cond: cousPatGS > 0 },
+  ];
+
+  blockedMap.forEach(b => {
+    if (!b.cond) return;
+    // Check if already in results (by exact name or alternate group name)
+    const found = results.some(r => r.name === b.bm || (b.also && r.name === b.also) || (b.also && r.name.startsWith(b.also)));
+    if (!found) {
+      results.push({ name: b.bm, nameEn: b.en, fraction: ZERO, method: 'terdinding', count: 1, note: 'Terdinding (hajb hirman)', blocked: true });
+    }
+  });
+
+  // ═══ COMMON DENOMINATOR ═══
+  let commonDen = 1;
+  results.forEach(r => { if (r.fraction && !r.fraction.isZero() && r.fraction.d > 1) commonDen = lcm(commonDen, r.fraction.d); });
+
+  // ═══ RENDER ═══
+  document.getElementById('special-case-container').innerHTML = specialCases.length > 0
+    ? `<div class="notice-box special"><strong>Kes Khas:</strong> ${specialCases.join(', ')} — Pengiraan menggunakan kaedah ijtihad sahabat.</div>` : '';
+  document.getElementById('aul-notice-container').innerHTML = aulApplied
+    ? `<div class="notice-box aul"><strong>'Aul:</strong> Jumlah bahagian fardu melebihi keseluruhan harta. Setiap bahagian dikurangkan secara berkadar.</div>` : '';
+
+  // Color assignment: spouse=gold, male heirs=blues, female heirs=pinks
+  const goldShades = ['#e8b830','#d4a520','#c29518','#b08810'];
+  const blueShades = ['#2e3d7a','#3a5090','#4a65a6','#5a7abc','#6a8fd0','#7ea4dc','#4a90b8','#3a7898'];
+  const pinkShades = ['#aa6a8a','#c07a9e','#b06888','#986078','#d48aae','#c47a9a','#8e5870','#dca0be'];
+  let blueIdx = 0, pinkIdx = 0, goldIdx = 0;
+
+  function getHeirColor(r) {
+    if (r.blocked) return '#d0d4dc';
+    if (r.method === 'baitulmal') return '#a89040';
+    const nm = (r.name || '').toLowerCase();
+    const en = (r.nameEn || '').toLowerCase();
+    // Spouse
+    if (nm === 'suami' || nm === 'isteri' || en === 'husband' || en.includes('wife')) {
+      return goldShades[goldIdx++ % goldShades.length];
+    }
+    // Female heirs
+    if (nm.includes('perempuan') || en.includes('daughter') || en.includes('sister') || en.includes('mother') || en.includes('grandmother')) {
+      return pinkShades[pinkIdx++ % pinkShades.length];
+    }
+    // Male heirs (default)
+    return blueShades[blueIdx++ % blueShades.length];
+  }
+
+  // Pre-assign colors to maintain consistency between chart and table
+  const resultColors = results.map(r => getHeirColor(r));
+
+  // Pie chart
+  let svg = '<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">';
+  let cum = 0;
+  results.forEach((r,i) => {
+    if (!r.fraction||r.fraction.isZero()) return;
+    const pct = r.fraction.toNum(), angle = pct*360, sr = Math.PI/180;
+    const col = resultColors[i];
+    if (pct >= 0.999) { svg += `<circle cx="130" cy="130" r="115" fill="${col}" opacity="0.85"/>`; }
+    else {
+      const x1=130+115*Math.cos((cum-90)*sr), y1=130+115*Math.sin((cum-90)*sr);
+      const x2=130+115*Math.cos((cum+angle-90)*sr), y2=130+115*Math.sin((cum+angle-90)*sr);
+      svg += `<path d="M130,130 L${x1},${y1} A115,115 0 ${angle>180?1:0},1 ${x2},${y2} Z" fill="${col}" opacity="0.85"/>`;
+    }
+    cum += angle;
+  });
+  svg += '<circle cx="130" cy="130" r="48" fill="#f5f2ed"/>';
+  svg += '</svg>';
+  document.getElementById('result-chart').innerHTML = svg;
+
+  // Table
+  const tbody = document.getElementById('result-tbody');
+  tbody.innerHTML = '';
+  results.forEach((r,i) => {
+    const tr = document.createElement('tr');
+    const isBlocked = r.blocked || (r.fraction && r.fraction.isZero());
+    if (r.method==='baitulmal') tr.classList.add('baitulmal-row');
+    if (isBlocked) tr.classList.add('blocked-row');
+
+    const value = r.fraction ? estate * r.fraction.toNum() : 0;
+    const perP = r.count>1&&r.method!=='baitulmal'&&!isBlocked ? value/r.count : value;
+
+    // Fraction display
+    let fracHTML, pctHTML;
+    if (isBlocked) {
+      fracHTML = `<div class="frac-display blocked-frac"><span class="frac-num">0</span><div class="frac-bar"></div><span class="frac-den">${commonDen}</span></div>`;
+      pctHTML = `<span class="pct-display" style="color:var(--text-light)">0.00%</span>`;
+    } else {
+      const num = Math.round(r.fraction.n * (commonDen / r.fraction.d));
+      const isAul = !!r.originalFraction;
+      fracHTML = `<div class="frac-display${isAul?' aul-frac':''}"><span class="frac-num">${num}</span><div class="frac-bar"></div><span class="frac-den">${commonDen}</span></div>`;
+      const pctVal = (r.fraction.toNum()*100).toFixed(2);
+      pctHTML = `<span class="pct-display">${pctVal}%</span>`;
+    }
+
+    let tag = '';
+    if (isBlocked) tag='<span class="method-tag terdinding">Terdinding</span>';
+    else if (r.method==='fardu') tag='<span class="method-tag fardu">Fardu</span>';
+    else if (r.method==='asabah') tag='<span class="method-tag asabah">Asabah</span>';
+    else if (r.method==='baitulmal') tag='<span class="method-tag hijab">Baitulmal</span>';
+
+    const col = resultColors[i];
+    let nameCell = `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${col};margin-right:8px;vertical-align:middle;flex-shrink:0"></span><span class="heir-name">${r.name}</span>`;
+    if (r.count>1&&r.method!=='baitulmal'&&!isBlocked) nameCell += ` <span style="color:var(--text-muted)">&times;${r.count}</span>`;
+    nameCell += `<br><span class="heir-relation">${r.nameEn}</span>`;
+
+    let noteDisp = r.note||'';
+    if (!isBlocked && r.count>1&&r.method!=='baitulmal'&&estate>0) noteDisp += (noteDisp?'. ':'')+'RM '+fmt(perP)+' /orang';
+
+    let valueCell = isBlocked ? '<span style="color:var(--text-light)">RM 0.00</span>' : (estate>0?'RM '+fmt(value):'-');
+
+    tr.innerHTML = `
+      <td>${nameCell}</td>
+      <td style="text-align:center;vertical-align:middle">${fracHTML}</td>
+      <td style="text-align:center;vertical-align:middle">${pctHTML}</td>
+      <td>${tag}${noteDisp?'<br><span style="font-size:0.72rem;color:var(--text-muted)">'+noteDisp+'</span>':''}</td>
+      <td style="font-family:var(--font-mono);font-weight:600;color:var(--text-dark)">${valueCell}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('result-total').innerHTML = `
+    <span>Jumlah Harta Pusaka</span>
+    <span class="amount">${estate>0?'RM '+fmt(estate):'-'}</span>
+  `;
+
+  const sec = document.getElementById('results-section');
+  sec.classList.add('visible');
+  setTimeout(() => sec.scrollIntoView({ behavior:'smooth', block:'start' }), 100);
+}
+
+function fmt(n) { return n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+// Init
+selectGender('male');
+</script>
+</body>
+</html>
